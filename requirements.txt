@@ -1,0 +1,5 @@
+# Install the appropriate torch CPU/CUDA build for the machine first.
+# Locally verified with torch 2.4.1+cpu / Python 3.12.10.
+torch>=2.4,<3
+numpy>=1.26,<3
+Pillow>=10.4,<13
