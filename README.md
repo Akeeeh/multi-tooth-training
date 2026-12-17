@@ -6,6 +6,8 @@
 
 [实验方案与依据](AGENT_README.md) · [网络结构](NETWORK.md) · [数据清单模板](manifest.template.csv) · [验证记录与已知问题](VERIFICATION.md)
 
+本项目使用 U-Net 进行语义分割，训练标签为与原照片同尺寸的单通道 PNG 掩膜。若已用多边形描出每块荧光，可以使用配套的 [YOLOv8n-seg 实例分割项目](https://github.com/Akeeeh/fluorescence-yolo)。两个仓库可以独立运行。进行对照实验时，让两边的 `patient_id` 与 `person_id` 对应同一人，复用同一份人员划分，并比较原图尺寸下的前景并集。
+
 ```mermaid
 flowchart LR
     D[RGB 原图与人工掩膜] --> S[按人员划分]
