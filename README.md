@@ -8,6 +8,17 @@
 
 本项目使用 U-Net 进行语义分割，训练标签为与原照片同尺寸的单通道 PNG 掩膜。若已用多边形描出每块荧光，可以使用配套的 [YOLOv8n-seg 实例分割项目](https://github.com/Akeeeh/fluorescence-yolo)。两个仓库可以独立运行。进行对照实验时，让两边的 `patient_id` 与 `person_id` 对应同一人，复用同一份人员划分，并比较原图尺寸下的前景并集。
 
+## 数据流图
+
+图中展示的是 **E2**。主干逐像素预测荧光概率，红通道分支生成门控权重。两者相乘后，程序将概率图还原到原图尺寸，再按阈值生成黑白掩膜。训练入口默认使用 **E0**，要运行图中的模型，请指定 `--config configs/e2.json`。
+
+![改进 U-Net E2 从二值掩膜标注与训练到编码解码、红通道门控和像素分割的数据流图](docs/unet.png)
+
+[查看高清原图](docs/unet.png) · [查看 SVG 矢量图](docs/unet.svg) · [对照 YOLOv8n-seg 数据流图](https://github.com/Akeeeh/fluorescence-yolo#数据流图)
+
+<details>
+<summary>展开查看人员划分与独立评估流程</summary>
+
 ```mermaid
 flowchart LR
     D[RGB 原图与人工掩膜] --> S[按人员划分]
@@ -22,6 +33,8 @@ flowchart LR
     H --> E
     E --> R[原图掩膜与逐人指标]
 ```
+
+</details>
 
 ## 从哪里开始
 
