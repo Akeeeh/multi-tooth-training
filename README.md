@@ -1,4 +1,4 @@
-# 多牙荧光分割训练框架
+# 多牙荧光语义分割 · U-Net
 
 **[快速运行](#环境与第一次运行)** · [网络结构](NETWORK.md) · [项目主页](https://github.com/Akeeeh)
 
@@ -8,7 +8,7 @@
 
 [实验方案与依据](AGENT_README.md) · [网络结构](NETWORK.md) · [数据清单模板](manifest.template.csv) · [验证记录与已知问题](VERIFICATION.md)
 
-本项目使用 U-Net 进行语义分割，训练标签为与原照片同尺寸的单通道 PNG 掩膜。若已用多边形描出每块荧光，可以使用配套的 [YOLOv8n-seg 实例分割项目](https://github.com/Akeeeh/fluorescence-yolo)。两个仓库可以独立运行。进行对照实验时，让两边的 `patient_id` 与 `person_id` 对应同一人，复用同一份人员划分，并比较原图尺寸下的前景并集。
+本项目使用 U-Net 进行语义分割，训练标签为与原照片同尺寸的单通道 PNG 掩膜。若已用多边形描出每块荧光，可以使用配套的 [YOLOv8n-seg 实例分割项目](https://github.com/Akeeeh/tooth-fluorescence-yolo)。两个仓库可以独立运行。进行对照实验时，让两边的 `patient_id` 与 `person_id` 对应同一人，复用同一份人员划分，并比较原图尺寸下的前景并集。
 
 ## 数据流图
 
@@ -16,7 +16,7 @@
 
 ![改进 U-Net E2 从二值掩膜标注与训练到编码解码、红通道门控和像素分割的数据流图](docs/unet.png)
 
-[查看高清原图](docs/unet.png) · [查看 SVG 矢量图](docs/unet.svg) · [对照 YOLOv8n-seg 数据流图](https://github.com/Akeeeh/fluorescence-yolo#数据流图)
+[查看高清原图](docs/unet.png) · [查看 SVG 矢量图](docs/unet.svg) · [对照 YOLOv8n-seg 数据流图](https://github.com/Akeeeh/tooth-fluorescence-yolo#数据流图)
 
 <details>
 <summary>展开查看人员划分与独立评估流程</summary>
@@ -45,8 +45,8 @@ flowchart LR
 仓库已公开，可直接克隆。以下命令从仓库根目录执行，建议使用 Python 3.12。
 
 ```bash
-git clone https://github.com/Akeeeh/multi-tooth-training.git
-cd multi-tooth-training
+git clone https://github.com/Akeeeh/tooth-fluorescence-unet.git
+cd tooth-fluorescence-unet
 python -m venv .venv
 ```
 
@@ -235,7 +235,7 @@ VERIFICATION.md         本次实际检查结果与尚未验证事项
 
 ## 项目系列
 
-[AI 护牙精灵](https://github.com/Akeeeh/ai-tooth-protection-elf)提供 Flutter 与 HTML 演示界面；[U-Net](https://github.com/Akeeeh/multi-tooth-training) 与 [YOLO](https://github.com/Akeeeh/fluorescence-yolo)分别探索语义分割和实例分割。三个项目独立运行，模型尚未接入应用。对照实验应统一人员划分，并在原图尺寸比较前景掩膜。
+[AI 护牙精灵](https://github.com/Akeeeh/ai-tooth-protection-elf)提供 Flutter 与 HTML 演示界面；[U-Net](https://github.com/Akeeeh/tooth-fluorescence-unet) 与 [YOLO](https://github.com/Akeeeh/tooth-fluorescence-yolo)分别探索语义分割和实例分割。三个项目独立运行，模型尚未接入应用。对照实验应统一人员划分，并在原图尺寸比较前景掩膜。
 
 ## 许可与使用范围
 
